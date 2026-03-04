@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Notebook</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Modern Font and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Notebooks Sidebar -->
+        <aside class="sidebar notebooks-sidebar">
+            <div class="sidebar-header">
+                <h2>Notebooks</h2>
+                <button id="add-notebook-btn" class="icon-btn" title="Create new notebook"><i class="ri-add-line"></i></button>
+            </div>
+            <div class="list-container" id="notebook-list">
+                <!-- Notebook items will be injected here -->
+            </div>
+        </aside>
+
+        <!-- Pages Sidebar -->
+        <aside class="sidebar pages-sidebar">
+            <div class="sidebar-header">
+                <h2 id="current-notebook-title">Pages</h2>
+                <button id="add-page-btn" class="icon-btn" title="Create new page" disabled><i class="ri-add-line"></i></button>
+            </div>
+            <div class="list-container" id="page-list">
+                <!-- Page items will be injected here -->
+            </div>
+        </aside>
+
+        <!-- Editor Main Area -->
+        <main class="main-area">
+            <header class="editor-header" id="editor-header" style="display: none;">
+                <input type="text" id="page-title-input" class="page-title-input" placeholder="Page Title (e.g., SELECT Queries)">
+                <div class="editor-toolbar" id="editor-toolbar">
+                    <button data-action="heading" data-level="1" class="toolbar-btn" title="Heading 1"><i class="ri-h-1"></i></button>
+                    <button data-action="heading" data-level="2" class="toolbar-btn" title="Heading 2"><i class="ri-h-2"></i></button>
+                    <div class="divider"></div>
+                    <button data-action="bold" class="toolbar-btn" title="Bold"><i class="ri-bold"></i></button>
+                    <button data-action="italic" class="toolbar-btn" title="Italic"><i class="ri-italic"></i></button>
+                    <div class="divider"></div>
+                    <button data-action="bulletList" class="toolbar-btn" title="Bullet List"><i class="ri-list-unordered"></i></button>
+                    <button data-action="orderedList" class="toolbar-btn" title="Numbered List"><i class="ri-list-ordered"></i></button>
+                    <div class="divider"></div>
+                    <button data-action="blockquote" class="toolbar-btn" title="Blockquote"><i class="ri-double-quotes-l"></i></button>
+                    <button data-action="codeBlock" class="toolbar-btn" title="Code Block"><i class="ri-code-box-line"></i></button>
+                    <div class="divider"></div>
+                    <button data-action="undo" class="toolbar-btn" title="Undo"><i class="ri-arrow-go-back-line"></i></button>
+                    <button data-action="redo" class="toolbar-btn" title="Redo"><i class="ri-arrow-go-forward-line"></i></button>
+                </div>
+            </header>
+            
+            <div id="editor-container" class="editor-container" style="display: none;">
+                <!-- TipTap Editor mounts here -->
+            </div>
+            
+            <div id="empty-state" class="empty-state">
+                <i class="ri-book-open-line"></i>
+                <p>Select a notebook and a page to start writing</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ES Module entry point for our App -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
